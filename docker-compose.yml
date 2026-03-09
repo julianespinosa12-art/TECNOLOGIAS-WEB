@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  monolito:
+    build: ./monolito-principal
+    container_name: asesorias_monolito
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGODB_URI=${MONGODB_URI}
+
+  microservicio-consulta:
+    build: ./microservicio-consulta
+    container_name: asesorias_microservicio_consulta
+    restart: always
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+      - MONGODB_URI=${MONGODB_URI}

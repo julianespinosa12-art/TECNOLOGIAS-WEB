@@ -1,0 +1,12 @@
+flowchart TD
+    Client[Cliente/Navegador/Postman] -->|Petición HTTP HTTP/REST| Express[Servidor Express.js]
+    Express -->|Consultas DB Mongoose| Mongoose[Mongoose ODM]
+    Mongoose <-->|TCP/IP| MongoDB[(Base de Datos MongoDB)]
+    
+    classDef client fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef server fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef db fill:#ff9,stroke:#333,stroke-width:2px;
+    class Client client;
+    class Express server;
+    class Mongoose server;
+    class MongoDB db;

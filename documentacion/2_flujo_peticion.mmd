@@ -1,0 +1,12 @@
+flowchart LR
+    Req[Request / Petición] --> CORS[Middleware CORS]
+    CORS --> Parser[Middleware JSON Parser]
+    Parser --> Router[Enrutador Express]
+    Router --> Model[Modelo Mongoose Universidad]
+    Model --> DB[(MongoDB Atlas)]
+    DB --> Model
+    Model --> Res[Response HTTP / JSON]
+    
+    style Req fill:#lightgreen
+    style Res fill:#lightgreen
+    style DB fill:#ff9
